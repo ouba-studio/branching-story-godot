@@ -1,0 +1,215 @@
+{
+  "id": "the-midnight-bookshop",
+  "title": "The Midnight Bookshop",
+  "version": "1.0.0",
+  "start": "start",
+  "initialState": {
+    "spark": 1,
+    "trust": 1,
+    "item": "none",
+    "customLine": ""
+  },
+  "scenes": {
+    "start": {
+      "tag": "Scene 1 of 4 · Slow Burn · Enemies-to-Lovers",
+      "title": "Rain on Bellweather Lane",
+      "body": "The brass bell above Bellweather Rare Books chimes at 11:48 PM—twelve minutes past closing—and the rain follows you inside in a silver rush.\n\nBehind the oak counter stands Julian Vance, your longtime literary rival and the only archivist in town stubborn enough to outbid you at three consecutive estate auctions. He slides a warm mug of cardamom tea across the blotter.\n\n\"You're late,\" Julian says, voice low enough to blend with the thunder. \"And before you ask—yes, I found the missing fourth folio. No, I haven't decided whether you deserve to read the last chapter.\"",
+      "choices": [
+        {
+          "label": "Take the mug and hold his gaze. \"You waited twelve minutes past closing just to gloat?\"",
+          "next": "glimpse",
+          "effects": {
+            "spark": 2,
+            "item": "Cardamom Tea"
+          }
+        },
+        {
+          "label": "Pull the folded auction receipt from your coat. \"Let's compare notes like adults, Vance.\"",
+          "next": "archive",
+          "effects": {
+            "trust": 2,
+            "item": "Auction Receipt"
+          }
+        },
+        {
+          "label": "Step behind the counter to inspect the folio yourself.",
+          "next": "folio",
+          "effects": {
+            "spark": 1,
+            "trust": 1,
+            "item": "Brass Bookmark"
+          }
+        }
+      ]
+    },
+    "glimpse": {
+      "tag": "Scene 2 of 4 · Rising Tension",
+      "title": "Between the Stacks",
+      "body": "A corner of Julian's mouth lifts—the first unguarded expression you've caught from him all autumn. \"I waited twenty minutes,\" he corrects quietly. \"The clock by the door runs fast.\"\n\nHe unlocks the glass cabinet beside the romance folios and draws out a ribbon-tied manuscript. Inside the margin of page 114, someone has penciled a question in familiar cramped handwriting—your handwriting from last winter's symposium.\n\n\"You left this in the lending archive,\" he murmurs, stepping close enough that you smell cedar and rain. \"I kept wondering what ending you would have written instead.\"",
+      "choices": [
+        {
+          "label": "\"One where the rivals stop pretending they're arguing about footnotes.\"",
+          "next": "turning",
+          "effects": {
+            "spark": 2
+          }
+        },
+        {
+          "label": "\"Show me the rest of the margin notes you kept, Julian.\"",
+          "next": "turning",
+          "effects": {
+            "trust": 2
+          }
+        }
+      ]
+    },
+    "archive": {
+      "tag": "Scene 2 of 4 · Shared Secret",
+      "title": "The Back-Room Ledger",
+      "body": "Julian blinks at your folded receipt, then lets out a quiet laugh that echoes softly through the rafters. \"You really did track down the provenance from Lisbon.\"\n\nHe waves you into the lamplit reading alcove. Spread across the mahogany table are three notebooks—every single one cross-referenced against your published essays.\n\n\"I wasn't outbidding you to lock the folio away,\" he admits, fingers brushing the linen spine. \"I was trying to keep it out of a private vault until we could translate it together.\"",
+      "choices": [
+        {
+          "label": "Sit beside him and open the first notebook. \"Then start from page one.\"",
+          "next": "turning",
+          "effects": {
+            "trust": 2
+          }
+        },
+        {
+          "label": "Lean across the table. \"You could have just asked me to dinner, Julian.\"",
+          "next": "turning",
+          "effects": {
+            "spark": 2
+          }
+        }
+      ]
+    },
+    "folio": {
+      "tag": "Scene 2 of 4 · Close Quarters",
+      "title": "Behind the Oak Counter",
+      "body": "You slip past the counter rail before he can protest. The fourth folio lies open beneath a green banker's lamp, its vellum pages weighted with a tarnished brass bookmark.\n\nJulian stays a breath behind your shoulder, close enough to steady the lamp when thunder rattles the display glass. \"Careful on leaf ninety,\" he whispers. \"The ink fades in bright light—and the author hid the true confession in the colophon.\"",
+      "choices": [
+        {
+          "label": "Turn to meet him instead of the page. \"Is this still about the colophon?\"",
+          "next": "turning",
+          "effects": {
+            "spark": 2
+          }
+        },
+        {
+          "label": "Ask him to translate the final stanza aloud together.",
+          "next": "turning",
+          "effects": {
+            "trust": 2
+          }
+        }
+      ]
+    },
+    "turning": {
+      "tag": "Scene 3 of 4 · The Turning Point",
+      "title": "Midnight Strikes",
+      "body": "The iron clock above the poetry shelves chimes twelve. Between you rests the open folio and your {{item}}—small proof that neither of you walked in tonight expecting to leave unchanged.\n\n\"The Lisbon collector offered triple my bid by morning,\" Julian says softly. \"If we publish the translation under both our names by dawn, the university keeps the folio open to every reader in the city. Or we lock the door and settle our own truce first.\"",
+      "choices": [
+        {
+          "label": "Unlock the hidden vow: \"Sign the title page with me—and stay past dawn.\" (Requires Trust >= 4)",
+          "next": "ending_true_partners",
+          "requires": {
+            "trust": 4
+          },
+          "effects": {
+            "spark": 2,
+            "trust": 2
+          }
+        },
+        {
+          "label": "Close the folio and step into his arms. \"The footnotes can wait until sunrise.\" (Requires Spark >= 4)",
+          "next": "ending_slow_burn",
+          "requires": {
+            "spark": 4
+          },
+          "effects": {
+            "spark": 2
+          }
+        },
+        {
+          "label": "Make a pot of fresh tea and work side by side until morning.",
+          "next": "ending_coauthors",
+          "effects": {
+            "trust": 1
+          }
+        },
+        {
+          "label": "Smile and pocket your notes. \"Same rivalry tomorrow—winner buys breakfast.\"",
+          "next": "ending_rivals",
+          "effects": {
+            "spark": 1
+          }
+        }
+      ]
+    },
+    "ending_true_partners": {
+      "tag": "Ending 1 of 4 · True Partners",
+      "title": "Co-Authors at Dawn",
+      "ending": true,
+      "body": "By 5:30 AM the rain clears to pale violet light over Bellweather Lane. Both of your signatures dry side by side on the university provenance slip, your {{item}} still resting beside the lamp (Trust: {{trust}}, Spark: {{spark}}).\n\nJulian laces his fingers through yours as he turns the shop sign back to OPEN. \"Next auction,\" he murmurs, \"we bid from the same side of the room.\"",
+      "choices": [
+        {
+          "label": "Play again from the start",
+          "next": "start"
+        },
+        {
+          "label": "Explore interactive tools at Ouba Labs",
+          "href": "https://www.ouba.art/labs"
+        }
+      ]
+    },
+    "ending_slow_burn": {
+      "tag": "Ending 2 of 4 · Slow Burn Payoff",
+      "title": "After Closing Hours",
+      "ending": true,
+      "body": "The lamp hums over the closed folio while rain drums softly against the shopfront. Julian laughs against your collar—a sound with none of the old auction-room armor left in it (Spark: {{spark}}, Trust: {{trust}}).\n\n\"For the record,\" he whispers, \"I stopped bidding against you to win six months ago.\"",
+      "choices": [
+        {
+          "label": "Play again from the start",
+          "next": "start"
+        },
+        {
+          "label": "Prototype dialogue voices at Ouba Studio",
+          "href": "https://www.ouba.art/tools/story-to-audiobook"
+        }
+      ]
+    },
+    "ending_coauthors": {
+      "tag": "Ending 3 of 4 · Found Alliance",
+      "title": "Margins & Morning Light",
+      "ending": true,
+      "body": "Two pots of cardamom tea and forty pages of shared notes later, the translation is complete. You carry your {{item}} out into crisp morning air knowing the truce will last far past sunrise (Trust: {{trust}}, Spark: {{spark}}).",
+      "choices": [
+        {
+          "label": "Play again from the start",
+          "next": "start"
+        },
+        {
+          "label": "Calculate branching complexity on Ouba",
+          "href": "https://www.ouba.art/tools/branching-story-complexity-calculator"
+        }
+      ]
+    },
+    "ending_rivals": {
+      "tag": "Ending 4 of 4 · Friendly Rivals",
+      "title": "Next Auction, Vance",
+      "ending": true,
+      "body": "You pull your coat closed at the brass-belled door while Julian leans against the oak counter with an amused salute (Spark: {{spark}}, Trust: {{trust}}).\n\n\"Bring better umbrellas next time,\" he calls into the rain. Neither of you intends to miss the next midnight summons.",
+      "choices": [
+        {
+          "label": "Play again from the start",
+          "next": "start"
+        },
+        {
+          "label": "Explore interactive fiction tools at Ouba Labs",
+          "href": "https://www.ouba.art/labs"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Exclude repository metadata, docs, and tests from Godot Asset Library downloads
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/.github export-ignore
+/docs export-ignore
+/tests export-ignore
+/README.md export-ignore

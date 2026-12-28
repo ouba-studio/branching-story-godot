@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ouba Branching Story — Godot 4 Add-On (MIT)</title>
+  <meta name="description" content="Deterministic Godot 4 branching narrative add-on with flag evaluation, relationship counters, turn memory log, and branching-story-kit JSON compatibility." />
+  <link rel="canonical" href="https://ouba-studio.github.io/branching-story-godot/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "Ouba Branching Story (Godot 4 Add-On)",
+    "codeRepository": "https://github.com/ouba-studio/branching-story-godot",
+    "license": "https://opensource.org/licenses/MIT",
+    "programmingLanguage": "GDScript",
+    "runtimePlatform": "Godot 4",
+    "url": "https://ouba-studio.github.io/branching-story-godot/",
+    "author": { "@type": "Organization", "name": "Ouba Studio", "url": "https://www.ouba.art/" }
+  }
+  </script>
+  <style>
+    :root { color-scheme: dark; --bg:#0d0d1a; --card:#151427; --line:rgba(255,255,255,.11); --ink:#f5f0f5; --muted:#a69fae; --accent:#e8b4c8; --accent2:#c084fc; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+    .wrap { max-width:920px; margin:0 auto; padding:40px 20px 72px; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    h1 { font:600 34px/1.2 Georgia,serif; margin:10px 0 12px; }
+    h2 { font:600 22px/1.3 Georgia,serif; margin:32px 0 12px; }
+    .kicker { font:600 11px/1 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.14em; color:var(--accent2); }
+    .capsule { background:var(--card); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:12px; padding:16px 18px; margin:20px 0; color:#e4dde6; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin-top:16px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+    .card h3 { margin:0 0 8px; font-size:16px; color:var(--accent); }
+    .card p { margin:0; color:var(--muted); font-size:14px; }
+    pre { background:#090913; border:1px solid var(--line); border-radius:12px; padding:16px; overflow:auto; font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; color:#e9e2f2; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:12px; margin:22px 0; }
+    .btn { display:inline-block; padding:10px 16px; border-radius:10px; font-weight:600; font-size:14px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
+    .btn-primary { background:linear-gradient(135deg,#c084fc,#e8b4c8); color:#120d1a; border:0; }
+    footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="kicker">Ouba Studio · Godot 4 Add-On · MIT License</div>
+    <h1>Ouba Branching Story for Godot 4</h1>
+    <p class="capsule">
+      A deterministic, zero-dependency GDScript state machine for visual novels, interactive fiction, and romance RPGs.
+      Shares the exact JSON manifest format as <code>@ouba-studio/branching-story-kit</code> with relationship meters, flag gates, turn memory logs, and portable saves.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/ouba-studio/branching-story-godot/releases/latest">Download v1.0.0 ZIP</a>
+      <a class="btn" href="https://github.com/ouba-studio/branching-story-godot">View on GitHub</a>
+      <a class="btn" href="https://www.ouba.art/tools/branching-story-complexity-calculator">Complexity Calculator</a>
+      <a class="btn" href="https://www.ouba.art/tools/story-to-audiobook">Voice Prototype Studio</a>
+    </div>
+
+    <h2>What Is Included</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>OubaStoryGraph</h3>
+        <p>Loads JSON manifests, evaluates gated choices, interpolates <code>{{stateKey}}</code> placeholders, and emits typed Godot 4 signals.</p>
+      </div>
+      <div class="card">
+        <h3>OubaStoryState</h3>
+        <p>Serializable Godot <code>Resource</code> holding flags, clamped relationship counters, scene history, and turn-stamped memory logs.</p>
+      </div>
+      <div class="card">
+        <h3>Editor Validator &amp; Demo</h3>
+        <p>Ships with <em>The Midnight Bookshop</em> 4-ending demo JSON and a Project Tools static validator for broken scene links.</p>
+      </div>
+    </div>
+
+    <h2>GDScript Quick Start</h2>
+    <pre><code>var story := OubaStoryGraph.new()
+story.load_from_file("res://addons/ouba_branching_story/demo_story.json")
+story.remember("Accepted cardamom tea at closing time", ["julian"])
+var scene := story.current_scene()
+print(scene["title"], " — choices:", scene["choices"].size())
+story.choose(0)</code></pre>
+
+    <h2>Ouba Labs Companion Tools</h2>
+    <ul>
+      <li><a href="https://www.ouba.art/labs">Ouba Labs Hub</a> — Free open tools for interactive fiction creators</li>
+      <li><a href="https://www.ouba.art/tools/branching-story-complexity-calculator">Branching Story Complexity Calculator</a> — Budget scenes and branches before coding</li>
+      <li><a href="https://www.ouba.art/tools/story-to-audiobook">Story-to-Audiobook Studio</a> — Prototype full-cast dialogue locally in your browser with Kokoro-82M</li>
+    </ul>
+
+    <footer>
+      MIT License · Built in the open by <a href="https://www.ouba.art/">Ouba Studio</a>.
+    </footer>
+  </main>
+</body>
+</html>
